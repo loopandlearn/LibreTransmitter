@@ -118,7 +118,7 @@ extension LibreTransmitterManagerV3 {
         guard !Self.isPastWearLimit(age: bleData.age, maxAge: sensor.maxAge) else {
             logger.debug("sensor age \(bleData.age) is past its wear limit \(sensor.maxAge), not reporting readings")
             delegate.notify { delegate in
-                await delegate?.cgmManager(self, hasNew: .error(LibreError.expiredSensor))
+                delegate?.cgmManager(self, hasNew: .error(LibreError.expiredSensor))
             }
             return
         }
